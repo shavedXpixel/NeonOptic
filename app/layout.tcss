@@ -1,10 +1,34 @@
-/* Global definition */
+/* 1. DEFINE LAYERS ON THE SCREEN ITSELF */
 Screen {
     layout: vertical;
+    layers: bottom top; /* We define 2 distinct layers */
     background: #050505;
-    color: #00ff00;
 }
 
+/* 2. THE RAIN (Bottom Layer) */
+MatrixRain {
+    layer: bottom;   
+    width: 100%;
+    height: 100%;
+    
+    /* ABSOLUTE POSITIONING */
+    dock: top;      
+    offset: 0 0;    
+    
+    opacity: 0.5;
+}
+
+/* 3. THE CONTENT (Top Layer) */
+#main-grid {
+    layer: top;
+    layout: grid;
+    grid-size: 2 2;
+    grid-gutter: 1;
+    padding: 1;
+    background: 0%; /* Transparent so we see rain */
+}
+
+/* --- STANDARD STYLES (Keep these) --- */
 Header {
     dock: top;
     height: 1;
@@ -13,42 +37,8 @@ Header {
     text-style: bold;
 }
 
-/* --- THE FIX: Overlapping Dock Layout --- */
-
-#app-container {
-    /* No layers needed. We just let them stack. */
-    width: 100%;
-    height: 100%;
-}
-
-/* 1. The Matrix Rain (Background) */
-MatrixRain {
-    dock: top;      /* Stick to top */
-    width: 100%;    /* Fill width */
-    height: 100%;   /* Fill height */
-    opacity: 0.6;   /* Make it subtle */
-}
-
-/* 2. The Main Grid (Foreground) */
-#main-grid {
-    dock: top;      /* ALSO Stick to top (Overlapping the rain) */
-    width: 100%;
-    height: 100%;
-    
-    layout: grid;
-    grid-size: 2 2;
-    grid-gutter: 1;
-    padding: 1;
-    
-    /* CRITICAL: Transparent background so we see the rain */
-    background: 0%; 
-}
-
-/* --- PANEL STYLING --- */
-
 .panel {
     height: 100%;
-    /* Semi-transparent Dark Green tint */
     background: rgba(0, 20, 0, 0.85); 
     border: solid #00ff00;
     padding: 1 2;
@@ -64,8 +54,6 @@ MatrixRain {
     text-align: center;
 }
 
-/* --- WIDGET STYLING --- */
-
 ProgressBar {
     width: 100%;
     height: auto;
@@ -75,17 +63,8 @@ ProgressBar {
 ProgressBar > .bar--bar { color: #00ff00; background: #111; }
 ProgressBar > .bar--complete { color: #111; background: #00ff00; }
 
-.net-stat {
-    margin-top: 2;
-    text-align: center;
-    color: #00ff00;
-    text-style: bold;
-}
+.net-stat { margin-top: 2; text-align: center; color: #00ff00; text-style: bold; }
 
-DataTable {
-    background: 0%;
-    border: none;
-    height: 100%;
-}
+DataTable { background: 0%; border: none; height: 100%; }
 DataTable > .datatable--header { background: #003300; color: #00ff00; text-style: bold; }
 DataTable > .datatable--cursor { background: #00ff00; color: #000000; }
