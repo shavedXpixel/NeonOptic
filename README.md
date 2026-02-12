@@ -155,9 +155,9 @@ python -m app.main
 
 ## Keyboard Controls
 
-# Key     	Action
-M   	    Toggle "Matrix Rain" Background
-Q       	Quit Application
+### Key     	Action
+    M   	    Toggle "Matrix Rain" Background
+    Q       	Quit Application
 
 ## 🏗 Tech Stack
 Core: Python 3.11+
