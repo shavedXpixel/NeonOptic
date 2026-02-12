@@ -1,0 +1,46 @@
+/* Global definition for the app */
+Screen {
+    layout: vertical;
+    background: #050505; /* Deep black */
+    color: #00ff00;      /* Matrix Green text */
+}
+
+/* The Header styling */
+Header {
+    dock: top;
+    height: 1;
+    background: #003300;
+    color: #00ff00;
+    text-style: bold;
+}
+
+/* The Main Grid Container */
+#main-grid {
+    layout: grid;
+    grid-size: 2 2; /* 2 columns, 2 rows */
+    grid-gutter: 1; /* Space between panels */
+    padding: 1;
+}
+
+/* General styling for our 4 panels */
+.panel {
+    height: 100%;
+    border: solid #00ff00; /* Neon Green Border */
+    background: #0a0a0a;
+    padding: 1 2;
+    text-align: center;
+}
+
+/* Specific styling for panel titles */
+.panel-title {
+    text-style: bold;
+    color: #00ff00;
+    border-bottom: heavy #00ff00;
+    margin-bottom: 1;
+}
+
+/* Hover effects for interactivity */
+.panel:hover {
+    border: solid #ffffff;
+    background: #111;
+}
