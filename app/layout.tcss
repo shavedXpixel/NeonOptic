@@ -56,3 +56,28 @@ ProgressBar > .bar--complete {
     color: #111;
     background: #00ff00; 
 }
+/* --- NEW: Network & Process Styling --- */
+
+.net-stat {
+    margin-top: 2;
+    text-align: center;
+    color: #00ff00;
+    text-style: bold;
+}
+
+DataTable {
+    background: #0a0a0a;
+    border: none;
+    height: 100%;
+}
+
+DataTable > .datatable--header {
+    background: #003300;
+    color: #00ff00;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #00ff00;
+    color: #000000;
+}
